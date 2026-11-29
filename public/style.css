@@ -72,6 +72,8 @@ button.zweitrangig, .knopf.zweitrangig { background: var(--papier); color: var(-
 .abschnitt p { max-width: 42em; }
 .ziele { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 28px; padding: 0; list-style: none; }
 @media (max-width: 800px) { .ziele { grid-template-columns: 1fr; } }
+.ziele.vier { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 800px) { .ziele.vier { grid-template-columns: 1fr; } }
 .ziele li { background: var(--papier); border: var(--kontur); box-shadow: var(--schatten); padding: 20px; }
 .ziele li:nth-child(odd) .nummer { background: var(--gruen); color: var(--schwarz); }
 .ziele .nummer { display: inline-block; font-family: var(--titel); background: var(--lila); color: #fff; padding: 2px 10px; margin-bottom: 10px; }
@@ -81,6 +83,10 @@ button.zweitrangig, .knopf.zweitrangig { background: var(--papier); color: var(-
 .unterstuetzer li { border: var(--kontur); background: var(--papier); padding: 6px 14px; font-weight: 700; }
 .aufruf { background: var(--lila); color: #fff; border-top: 4px solid var(--schwarz); border-bottom: 4px solid var(--schwarz); padding: 56px 0 64px; }
 .aufruf p { max-width: 40em; }
+.abschnitt .aufkleber { font-size: clamp(1rem, 2.6vw, 1.4rem); margin: 0 0 22px; }
+.eckdaten { background: var(--schwarz); color: var(--papier); display: inline-block; padding: 12px 16px; }
+.danke { background: var(--gruen); border: var(--kontur); padding: 14px 16px; margin-top: 16px; }
+.danke[hidden] { display: none; }
 .aufruf .aufkleber { font-size: clamp(1rem, 2.6vw, 1.4rem); margin: 0 0 22px; }
 .fuss { background: var(--schwarz); color: var(--papier); padding: 28px 0 40px; font-size: .92rem; }
 .fuss .huelle { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }

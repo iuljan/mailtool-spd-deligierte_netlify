@@ -9,16 +9,16 @@
     textBearbeitet: false,
   };
 
-  const zufall = (liste) => liste[Math.floor(Math.random() * liste.length)];
+  const zufallsIndex = () => Math.floor(Math.random() * 1000);
+  const waehle = (liste, i) => liste[i % liste.length];
 
+  // Es werden nur Zufallszahlen gespeichert. So bleibt die Variante stabil,
+  // auch wenn zwischen Sie- und Du-Fassung gewechselt wird.
   function neueAuswahl() {
     zustand.auswahl = {
-      betreff: zufall(T.betreff),
-      anrede: zufall(T.anrede),
-      einleitung: zufall(T.einleitung),
-      forderung: zufall(T.forderung),
-      schluss: zufall(T.schluss),
-      gruende: Object.fromEntries(T.gruende.map((g) => [g.id, zufall(g.varianten)])),
+      betreff: zufallsIndex(), anrede: zufallsIndex(), einleitung: zufallsIndex(),
+      forderung: zufallsIndex(), schluss: zufallsIndex(),
+      gruende: Object.fromEntries(T.gruende.map((g) => [g.id, zufallsIndex()])),
     };
     // Reihenfolge der Gründe ebenfalls mischen
     zustand.auswahl.reihenfolge = T.gruende.map((g) => g.id).sort(() => Math.random() - 0.5);
@@ -125,16 +125,23 @@
   function erzeugeMail() {
     const a = zustand.auswahl;
     const gewaehlt = new Set([...document.querySelectorAll('#gruende input:checked')].map((cb) => cb.value));
-    const absaetze = [a.anrede, a.einleitung];
-    for (const id of a.reihenfolge) if (gewaehlt.has(id)) absaetze.push(a.gruende[id]);
+    const F = gewaehlt.has(T.duBeiGrund) ? T.du : T.sie; // Du-Fassung für SPD-Mitglieder
+    const absaetze = [waehle(F.anrede, a.anrede), waehle(F.einleitung, a.einleitung)];
+    // Gründe in gemischter Reihenfolge, SPD-Mitglied immer zuerst
+    const reihenfolge = [...a.reihenfolge].sort((x, y) => (y === T.duBeiGrund) - (x === T.duBeiGrund));
+    for (const id of reihenfolge) {
+      if (!gewaehlt.has(id)) continue;
+      const g = T.gruende.find((x) => x.id === id);
+      absaetze.push(waehle(g.varianten, a.gruende[id]));
+    }
     const eigen = $('eigener-satz').value.trim();
     if (eigen) absaetze.push(eigen);
-    absaetze.push(a.forderung);
+    absaetze.push(waehle(F.forderung, a.forderung));
     const name = $('absender-name').value.trim();
     const ort = $('absender-ort').value.trim();
-    absaetze.push([a.schluss, name, ort].filter(Boolean).join('\n'));
+    absaetze.push([waehle(F.schluss, a.schluss), name, ort].filter(Boolean).join('\n'));
 
-    $('betreff').value = a.betreff;
+    $('betreff').value = waehle(F.betreff, a.betreff);
     $('text').value = absaetze.join('\n\n');
     zustand.textBearbeitet = false;
     aktualisiereSenden();
@@ -179,6 +186,8 @@
   }
   $('kopieren-adressen').addEventListener('click', () => kopiere(zustand.empfaenger.map((e) => e.email).join(', '), 'Adressen'));
   $('kopieren-text').addEventListener('click', () => kopiere($('betreff').value + '\n\n' + $('text').value, 'Text'));
+
+  $('mailto').addEventListener('click', () => { $('danke').hidden = false; });
 
   function hinweis(t) { $('senden-meldung').textContent = t; }
 })();
