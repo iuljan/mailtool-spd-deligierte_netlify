@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 108" role="img" aria-label="Haus mit der Zahl 15">
+  <path d="M56 12 L104 52 L88 52 L88 104 L24 104 L24 52 L8 52 Z" fill="#121212"/>
+  <path d="M50 6 L98 46 L82 46 L82 98 L18 98 L18 46 L2 46 Z" fill="#7A1FFF" stroke="#121212" stroke-width="4" stroke-linejoin="miter"/>
+  <text x="50" y="84" text-anchor="middle" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="34" font-weight="900" fill="#ffffff">15</text>
+</svg>

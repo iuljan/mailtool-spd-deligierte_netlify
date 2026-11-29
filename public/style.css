@@ -1,0 +1,123 @@
+/* Corporate Design des Bündnisses „Vergesellschaftung verteidigen. Hände weg vom Grundgesetz“ (Version 1.0).
+   Farben: Knallgrün (Hauptfarbe), Elektrolila (Zweitfarbe), Schwarz für Text und Konturen, Papier statt Weiß.
+   Regeln: Schwarz auf Grün, Weiß auf Lila. Grün nie als Schriftfarbe auf Papier.
+   Schrift: Archivo Black (Überschriften, Versalien), Archivo 400/700 (Text). Lokal eingebunden, keine Google-Server. */
+@font-face { font-family: "Archivo"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/archivo-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 700; font-style: normal; font-display: swap; src: url("/fonts/archivo-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo Black"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/archivo-black-latin-400-normal.woff2") format("woff2"); }
+
+:root {
+  --gruen: #00D44F;
+  --lila: #7A1FFF;
+  --lila-dunkel: #5f0fd6;
+  --schwarz: #121212;
+  --papier: #F4F1E8;
+  --papier-dunkel: #e8e3d4;
+  --gedaempft: #4a4a4a;
+  --fehler: #c4001d;
+  --kontur: 3px solid var(--schwarz);
+  --schatten: 6px 6px 0 var(--schwarz);
+  --radius: 4px;
+  --text: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --titel: "Archivo Black", "Arial Black", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papier); color: var(--schwarz); font: 17px/1.55 var(--text); }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+.huelle { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+h1, h2, h3 { font-family: var(--titel); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; }
+
+/* ---------- Aufkleber-Balken (Slogan) ---------- */
+.aufkleber {
+  display: inline-block; font-family: var(--titel); text-transform: uppercase; line-height: 1.15;
+  padding: .3em .6em; transform: rotate(-2deg); transform-origin: left center;
+  background: var(--lila); color: #fff;
+}
+.aufkleber.gruen { background: var(--gruen); color: var(--schwarz); }
+
+/* ---------- Kopf ---------- */
+.kopf { background: var(--papier); border-bottom: 4px solid var(--schwarz); }
+.kopf .huelle { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+.marke { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--titel); text-transform: uppercase; line-height: 1.05; font-size: .9rem; }
+.marke img { width: 38px; height: auto; flex: 0 0 auto; }
+@media (max-width: 420px) { .marke span { display: none; } }
+
+/* ---------- Knöpfe ---------- */
+button, .knopf {
+  font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; line-height: 1.2;
+  background: var(--lila); color: #fff; border: var(--kontur); border-radius: var(--radius);
+  padding: 11px 18px; box-shadow: 4px 4px 0 var(--schwarz); transition: transform .08s, box-shadow .08s;
+}
+button:hover, .knopf:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--schwarz); }
+button:active, .knopf:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--schwarz); }
+.knopf.gross { font-family: var(--titel); font-weight: 400; text-transform: uppercase; font-size: 1.05rem; padding: 14px 22px; }
+.knopf.gruen { background: var(--gruen); color: var(--schwarz); }
+button.zweitrangig, .knopf.zweitrangig { background: var(--papier); color: var(--schwarz); }
+.knopf[aria-disabled="true"] { opacity: .4; pointer-events: none; }
+:focus-visible { outline: 3px solid var(--lila); outline-offset: 3px; }
+
+/* ---------- Landing Page ---------- */
+.held { background: var(--gruen); border-bottom: 4px solid var(--schwarz); padding: 48px 0 60px; }
+.held .raster { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: start; }
+.held .logo-gross { width: clamp(90px, 14vw, 150px); }
+@media (max-width: 700px) { .held .raster { grid-template-columns: 1fr; gap: 16px; } }
+.termin { display: inline-block; background: var(--schwarz); color: var(--papier); font-weight: 700; padding: 4px 10px; font-size: .95rem; margin-bottom: 18px; }
+.held h1 { font-size: clamp(1.75rem, 7.2vw, 5rem); line-height: .95; margin: 0 0 18px; hyphens: manual; overflow-wrap: break-word; }
+.held .aufkleber { font-size: clamp(1.1rem, 3.6vw, 2.2rem); margin-bottom: 28px; }
+.held .unterzeile { font-size: clamp(1.05rem, 2.2vw, 1.3rem); max-width: 38em; margin: 0 0 28px; }
+.abschnitt { padding: 56px 0; border-bottom: 1px solid var(--papier-dunkel); }
+.abschnitt h2, .aufruf h2 { font-size: clamp(1.5rem, 4vw, 2.4rem); line-height: 1; margin: 0 0 18px; }
+.abschnitt p { max-width: 42em; }
+.ziele { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 28px; padding: 0; list-style: none; }
+@media (max-width: 800px) { .ziele { grid-template-columns: 1fr; } }
+.ziele li { background: var(--papier); border: var(--kontur); box-shadow: var(--schatten); padding: 20px; }
+.ziele li:nth-child(odd) .nummer { background: var(--gruen); color: var(--schwarz); }
+.ziele .nummer { display: inline-block; font-family: var(--titel); background: var(--lila); color: #fff; padding: 2px 10px; margin-bottom: 10px; }
+.ziele h3 { margin: 0 0 8px; font-size: 1.1rem; line-height: 1.15; }
+.ziele p { margin: 0; }
+.unterstuetzer { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; margin: 18px 0 0; }
+.unterstuetzer li { border: var(--kontur); background: var(--papier); padding: 6px 14px; font-weight: 700; }
+.aufruf { background: var(--lila); color: #fff; border-top: 4px solid var(--schwarz); border-bottom: 4px solid var(--schwarz); padding: 56px 0 64px; }
+.aufruf p { max-width: 40em; }
+.aufruf .aufkleber { font-size: clamp(1rem, 2.6vw, 1.4rem); margin: 0 0 22px; }
+.fuss { background: var(--schwarz); color: var(--papier); padding: 28px 0 40px; font-size: .92rem; }
+.fuss .huelle { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.fuss img { width: 30px; }
+
+/* ---------- Mail-Tool ---------- */
+.tool-kopf { background: var(--gruen); border-bottom: 4px solid var(--schwarz); padding: 24px 0 32px; }
+.tool-kopf .huelle { max-width: 712px; }
+.tool-kopf h1 { font-size: clamp(1.7rem, 6vw, 2.8rem); line-height: .98; margin: 8px 0 14px; }
+.zurueck { font-weight: 700; font-size: .95rem; }
+.intro { max-width: 36em; margin: 0; }
+.tool { max-width: 712px; margin: 0 auto; padding: 8px 16px 56px; }
+.schritt { background: var(--papier); border: var(--kontur); box-shadow: var(--schatten); padding: 20px; margin: 28px 0; }
+.schritt h2 { font-size: 1.15rem; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; line-height: 1.15; }
+.nr {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 34px; height: 34px; background: var(--lila); color: #fff; border: var(--kontur); font-size: 1rem;
+}
+.hinweis { color: var(--gedaempft); margin-top: 0; }
+form { display: flex; gap: 10px; flex-wrap: wrap; }
+input, textarea {
+  font: inherit; color: inherit; background: #fffdf7;
+  border: 2px solid var(--schwarz); border-radius: var(--radius); padding: 10px 12px; width: 100%;
+}
+#plz { width: 10ch; flex: 0 0 auto; letter-spacing: .12em; font-weight: 700; }
+.meldung { min-height: 1.5em; margin: 10px 0 0; }
+.meldung.fehler { color: var(--fehler); font-weight: 700; }
+.feld { display: block; margin: 14px 0; }
+.feld > span { display: block; font-weight: 700; margin-bottom: 4px; }
+.zweispaltig { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 520px) { .zweispaltig { grid-template-columns: 1fr; } }
+.gliederung { margin-top: 16px; }
+.gliederung h3 { font-size: .95rem; margin: 0 0 6px; }
+.option { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+.option input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--lila); flex: 0 0 auto; }
+.option small { color: var(--gedaempft); display: block; }
+.knoepfe { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ---------- Demo-Hinweis (nur Netlify-Demo) ---------- */
+.demo-hinweis { background: var(--schwarz); color: var(--papier); font-size: .85rem; text-align: center; padding: 6px 16px; }

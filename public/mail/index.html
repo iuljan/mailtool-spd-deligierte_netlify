@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schreib den Delegierten · Vergesellschaftung verteidigen</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#00D44F">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="demo-hinweis">Demo-Version mit erfundenen Beispieldaten. Jede Postleitzahl funktioniert; 2xxxx zeigt zwei Gliederungen, 9xxxx die Ersatzadresse.</div>
+  <header class="kopf">
+    <div class="huelle">
+      <a class="marke" href="/"><img src="/logo-haus-lila.svg" alt=""><span>Vergesellschaftung<br>verteidigen</span></a>
+    </div>
+  </header>
+  <div class="tool-kopf">
+    <div class="huelle">
+      <a class="zurueck" href="/">← Zur Startseite</a>
+      <h1>Schreib den Delegierten</h1>
+      <p class="intro">[Platzhalter Einleitungstext: Am 16. Januar 2027 tagt der SPD-Bundesparteitag in Bremen. Schreib den Delegierten aus deiner Region und fordere sie auf, sich gegen das Vergesellschaftungsverbot auszusprechen.]</p>
+    </div>
+  </div>
+  <main class="tool">
+    <section id="schritt-plz" class="schritt">
+      <h2><span class="nr">1</span> Deine Postleitzahl</h2>
+      <form id="plz-form" autocomplete="off">
+        <input id="plz" name="plz" inputmode="numeric" pattern="\d{5}" maxlength="5" placeholder="z. B. 10999" required aria-label="Postleitzahl">
+        <button type="submit">Delegierte finden</button>
+      </form>
+      <p id="plz-meldung" class="meldung" role="status"></p>
+      <div id="empfaenger"></div>
+    </section>
+
+    <section id="schritt-gruende" class="schritt" hidden>
+      <h2><span class="nr">2</span> Warum ist dir das wichtig?</h2>
+      <p class="hinweis">Kreuz an, was auf dich zutrifft. Jede Auswahl fügt einen eigenen Absatz in die Mail ein.</p>
+      <div id="gruende"></div>
+      <label class="feld">
+        <span>Dein eigener Satz (optional)</span>
+        <textarea id="eigener-satz" rows="3" placeholder="z. B. Meine Miete ist seit 2020 um 30 % gestiegen."></textarea>
+      </label>
+      <div class="zweispaltig">
+        <label class="feld"><span>Dein Name</span><input id="absender-name" placeholder="Vor- und Nachname"></label>
+        <label class="feld"><span>Dein Wohnort (optional)</span><input id="absender-ort" placeholder="z. B. Berlin-Neukölln"></label>
+      </div>
+    </section>
+
+    <section id="schritt-vorschau" class="schritt" hidden>
+      <h2><span class="nr">3</span> Deine Mail</h2>
+      <p class="hinweis">Du kannst den Text hier noch ändern.</p>
+      <label class="feld"><span>Betreff</span><input id="betreff"></label>
+      <label class="feld"><span>Text</span><textarea id="text" rows="16"></textarea></label>
+      <button type="button" id="neu-mischen" class="zweitrangig">Neu formulieren</button>
+    </section>
+
+    <section id="schritt-senden" class="schritt" hidden>
+      <h2><span class="nr">4</span> Abschicken</h2>
+      <p class="hinweis">Die Mail öffnet sich in deinem eigenen Mailprogramm. Wir speichern nichts.</p>
+      <div class="knoepfe">
+        <a id="mailto" class="knopf" href="#">Im Mailprogramm öffnen</a>
+        <button type="button" id="kopieren-adressen" class="zweitrangig">Adressen kopieren</button>
+        <button type="button" id="kopieren-text" class="zweitrangig">Text kopieren</button>
+      </div>
+      <p id="senden-meldung" class="meldung" role="status"></p>
+    </section>
+
+  </main>
+  <footer class="fuss">
+    <div class="huelle">
+      <img src="/logo-haus-gruen.svg" alt="">
+      <a href="#">[Impressum]</a><a href="#">[Datenschutz]</a><a href="#">[Kontakt]</a>
+    </div>
+  </footer>
+  <script src="demo-daten.js"></script>
+  <script src="texte.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
