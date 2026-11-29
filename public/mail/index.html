@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" class="nummern">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,54 +26,54 @@
   <div class="tool-kopf">
     <div class="huelle">
       <a class="zurueck" href="/">← Zur Startseite</a>
-      <h1>Schreib den Delegierten</h1>
-      <p class="intro">Am 16. Januar 2027 beginnt in Bremen der SPD-Bundesparteitag. Ohne die SPD gibt es kein Sperrgesetz gegen Artikel 15. Schreib den Delegierten aus deiner Region und bitte sie, sich dagegen auszusprechen. Deine Mail geht aus deinem eigenen Postfach raus, wir speichern nichts.</p>
+      <h1 data-nr="M01">Schreib den Delegierten</h1>
+      <p class="intro" data-nr="M02">Am 16. Januar 2027 beginnt in Bremen der SPD-Bundesparteitag. Ohne die SPD gibt es kein Sperrgesetz gegen Artikel 15. Schreib den Delegierten aus deiner Region und bitte sie, sich dagegen auszusprechen. Deine Mail geht aus deinem eigenen Postfach raus, wir speichern nichts.</p>
     </div>
   </div>
   <main class="tool">
     <section id="schritt-plz" class="schritt">
-      <h2><span class="nr">1</span> Deine Postleitzahl</h2>
+      <h2><span class="nr">1</span> <span data-nr="M03">Deine Postleitzahl</span></h2>
       <form id="plz-form" autocomplete="off">
         <input id="plz" name="plz" inputmode="numeric" pattern="\d{5}" maxlength="5" placeholder="z. B. 10999" required aria-label="Postleitzahl">
-        <button type="submit">Delegierte finden</button>
+        <button type="submit" data-nr="M04">Delegierte finden</button>
       </form>
       <p id="plz-meldung" class="meldung" role="status"></p>
       <div id="empfaenger"></div>
     </section>
 
     <section id="schritt-gruende" class="schritt" hidden>
-      <h2><span class="nr">2</span> Warum ist dir das wichtig?</h2>
-      <p class="hinweis">Kreuz an, was auf dich zutrifft. Jede Auswahl fügt einen eigenen Absatz in die Mail ein. Wenn du SPD-Mitglied bist, schreibst du den Delegierten im Du.</p>
+      <h2><span class="nr">2</span> <span data-nr="M05">Warum ist dir das wichtig?</span></h2>
+      <p class="hinweis" data-nr="M06">Kreuz an, was auf dich zutrifft. Jede Auswahl fügt einen eigenen Absatz in die Mail ein. Wenn du SPD-Mitglied bist, schreibst du den Delegierten im Du.</p>
       <div id="gruende"></div>
       <label class="feld">
-        <span>Dein eigener Satz (optional)</span>
-        <textarea id="eigener-satz" rows="3" placeholder="z. B. Meine Miete ist seit 2020 um 30 % gestiegen."></textarea>
+        <span data-nr="M07">Dein eigener Satz (optional)</span>
+        <textarea id="eigener-satz" rows="3" data-nr-platzhalter="M21" placeholder="z. B. Meine Miete ist seit 2020 um 30 % gestiegen."></textarea>
       </label>
       <div class="zweispaltig">
-        <label class="feld"><span>Dein Name</span><input id="absender-name" placeholder="Vor- und Nachname"></label>
-        <label class="feld"><span>Dein Wohnort (optional)</span><input id="absender-ort" placeholder="z. B. Berlin-Neukölln"></label>
+        <label class="feld"><span data-nr="M08">Dein Name</span><input id="absender-name" placeholder="Vor- und Nachname"></label>
+        <label class="feld"><span data-nr="M09">Dein Wohnort (optional)</span><input id="absender-ort" placeholder="z. B. Berlin-Neukölln"></label>
       </div>
     </section>
 
     <section id="schritt-vorschau" class="schritt" hidden>
-      <h2><span class="nr">3</span> Deine Mail</h2>
-      <p class="hinweis">Du kannst den Text hier noch ändern.</p>
-      <label class="feld"><span>Betreff</span><input id="betreff"></label>
-      <label class="feld"><span>Text</span><textarea id="text" rows="16"></textarea></label>
-      <button type="button" id="neu-mischen" class="zweitrangig">Neu formulieren</button>
+      <h2><span class="nr">3</span> <span data-nr="M10">Deine Mail</span></h2>
+      <p class="hinweis" data-nr="M11">Du kannst den Text hier noch ändern.</p>
+      <label class="feld"><span data-nr="M12">Betreff</span><input id="betreff"></label>
+      <label class="feld"><span data-nr="M13">Text</span><textarea id="text" rows="16"></textarea></label>
+      <button type="button" id="neu-mischen" class="zweitrangig" data-nr="M14">Neu formulieren</button>
     </section>
 
     <section id="schritt-senden" class="schritt" hidden>
-      <h2><span class="nr">4</span> Abschicken</h2>
-      <p class="hinweis">Die Mail öffnet sich in deinem eigenen Mailprogramm. Wir speichern nichts.</p>
+      <h2><span class="nr">4</span> <span data-nr="M15">Abschicken</span></h2>
+      <p class="hinweis" data-nr="M16">Die Mail öffnet sich in deinem eigenen Mailprogramm. Wir speichern nichts.</p>
       <div class="knoepfe">
-        <a id="mailto" class="knopf" href="#">Im Mailprogramm öffnen</a>
-        <button type="button" id="kopieren-adressen" class="zweitrangig">Adressen kopieren</button>
-        <button type="button" id="kopieren-text" class="zweitrangig">Text kopieren</button>
+        <a id="mailto" class="knopf" data-nr="M17" href="#">Im Mailprogramm öffnen</a>
+        <button type="button" id="kopieren-adressen" class="zweitrangig" data-nr="M18">Adressen kopieren</button>
+        <button type="button" id="kopieren-text" class="zweitrangig" data-nr="M19">Text kopieren</button>
       </div>
       <p id="senden-meldung" class="meldung" role="status"></p>
-      <div id="danke" class="danke" hidden>
-        <strong>Danke!</strong> Noch mehr Wirkung hat es, wenn du am 16. Januar nach Bremen kommst. <a href="/#bremen">Alles zur Kundgebung</a>
+      <div id="danke" class="danke" hidden data-nr="M20">
+        <strong>Danke!</strong> Noch mehr Wirkung hat es, wenn du am 16. Januar mit uns nach Bremen kommst. <a href="/#bremen">Alles zur Kundgebung</a>
       </div>
     </section>
 

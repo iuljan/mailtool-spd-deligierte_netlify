@@ -11,6 +11,15 @@
 
   const zufallsIndex = () => Math.floor(Math.random() * 1000);
   const waehle = (liste, i) => liste[i % liste.length];
+  // Textnummern für die Abstimmung. Verschwinden, wenn die Klasse "nummern" am <html> entfernt wird.
+  const NUMMERN = document.documentElement.classList.contains('nummern');
+  const KUERZEL = { betreff: 'B', anrede: 'A', einleitung: 'E', forderung: 'F', schluss: 'S' };
+  const mitNr = (code, text) => (NUMMERN ? '[' + code + '] ' + text : text);
+  // Baustein aus Sie- oder Du-Fassung holen, z. B. SB2 = Sie-Fassung, Betreff, Variante 2
+  const baustein = (F, fassung, teil, i) => {
+    const liste = F[teil]; const k = i % liste.length;
+    return mitNr((fassung === 'du' ? 'D' : 'S') + KUERZEL[teil] + (k + 1), liste[k]);
+  };
 
   // Es werden nur Zufallszahlen gespeichert. So bleibt die Variante stabil,
   // auch wenn zwischen Sie- und Du-Fassung gewechselt wird.
@@ -114,6 +123,7 @@
     cb.addEventListener('change', erzeugeMailWennUnbearbeitet);
     const span = document.createElement('span');
     span.textContent = g.label;
+    span.dataset.nr = 'G' + (T.gruende.indexOf(g) + 1);
     label.append(cb, span);
     $('gruende').append(label);
   }
@@ -125,23 +135,25 @@
   function erzeugeMail() {
     const a = zustand.auswahl;
     const gewaehlt = new Set([...document.querySelectorAll('#gruende input:checked')].map((cb) => cb.value));
-    const F = gewaehlt.has(T.duBeiGrund) ? T.du : T.sie; // Du-Fassung für SPD-Mitglieder
-    const absaetze = [waehle(F.anrede, a.anrede), waehle(F.einleitung, a.einleitung)];
+    const fassung = gewaehlt.has(T.duBeiGrund) ? 'du' : 'sie'; // Du-Fassung für SPD-Mitglieder
+    const F = T[fassung];
+    const absaetze = [baustein(F, fassung, 'anrede', a.anrede), baustein(F, fassung, 'einleitung', a.einleitung)];
     // Gründe in gemischter Reihenfolge, SPD-Mitglied immer zuerst
     const reihenfolge = [...a.reihenfolge].sort((x, y) => (y === T.duBeiGrund) - (x === T.duBeiGrund));
     for (const id of reihenfolge) {
       if (!gewaehlt.has(id)) continue;
       const g = T.gruende.find((x) => x.id === id);
-      absaetze.push(waehle(g.varianten, a.gruende[id]));
+      const gi = T.gruende.indexOf(g) + 1, k = a.gruende[id] % g.varianten.length;
+      absaetze.push(mitNr('G' + gi + 'abc'[k], g.varianten[k]));
     }
     const eigen = $('eigener-satz').value.trim();
     if (eigen) absaetze.push(eigen);
-    absaetze.push(waehle(F.forderung, a.forderung));
+    absaetze.push(baustein(F, fassung, 'forderung', a.forderung));
     const name = $('absender-name').value.trim();
     const ort = $('absender-ort').value.trim();
-    absaetze.push([waehle(F.schluss, a.schluss), name, ort].filter(Boolean).join('\n'));
+    absaetze.push([baustein(F, fassung, 'schluss', a.schluss), name, ort].filter(Boolean).join('\n'));
 
-    $('betreff').value = waehle(F.betreff, a.betreff);
+    $('betreff').value = baustein(F, fassung, 'betreff', a.betreff);
     $('text').value = absaetze.join('\n\n');
     zustand.textBearbeitet = false;
     aktualisiereSenden();

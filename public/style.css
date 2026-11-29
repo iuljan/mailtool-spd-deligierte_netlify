@@ -125,5 +125,12 @@ input, textarea {
 .option small { color: var(--gedaempft); display: block; }
 .knoepfe { display: flex; gap: 10px; flex-wrap: wrap; }
 
+/* ---------- Textnummern für die Abstimmung (am Ende entfernen: Klasse "nummern" am <html> löschen) ---------- */
+html.nummern [data-nr]::before {
+  content: attr(data-nr); display: inline-block; vertical-align: middle; margin-right: 6px;
+  font: 700 11px/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0; text-transform: none;
+  background: var(--schwarz); color: var(--gruen); padding: 0 5px; border-radius: 2px;
+}
+
 /* ---------- Demo-Hinweis (nur Netlify-Demo) ---------- */
 .demo-hinweis { background: var(--schwarz); color: var(--papier); font-size: .85rem; text-align: center; padding: 6px 16px; }
