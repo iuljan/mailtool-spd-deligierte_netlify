@@ -137,5 +137,8 @@ html.nummern [data-nr]::before {
 .rechtstext h2 { font-size: 1.05rem; margin: 28px 0 6px; }
 .rechtstext p { max-width: 42em; }
 
+/* Mit hidden markierte Elemente immer ausblenden, auch wenn sie sonst display: flex o. ä. haben */
+[hidden] { display: none !important; }
+
 /* ---------- Demo-Hinweis (nur Netlify-Demo) ---------- */
 .demo-hinweis { background: var(--schwarz); color: var(--papier); font-size: .85rem; text-align: center; padding: 6px 16px; }
