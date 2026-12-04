@@ -132,5 +132,10 @@ html.nummern [data-nr]::before {
   background: var(--schwarz); color: var(--gruen); padding: 0 5px; border-radius: 2px;
 }
 
+/* ---------- Impressum und Datenschutz ---------- */
+.rechtstext h1 { font-size: clamp(1.7rem, 6vw, 2.6rem); line-height: 1; margin: 16px 0 12px; }
+.rechtstext h2 { font-size: 1.05rem; margin: 28px 0 6px; }
+.rechtstext p { max-width: 42em; }
+
 /* ---------- Demo-Hinweis (nur Netlify-Demo) ---------- */
 .demo-hinweis { background: var(--schwarz); color: var(--papier); font-size: .85rem; text-align: center; padding: 6px 16px; }
