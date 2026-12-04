@@ -140,5 +140,8 @@ html.nummern [data-nr]::before {
 /* Mit hidden markierte Elemente immer ausblenden, auch wenn sie sonst display: flex o. ä. haben */
 [hidden] { display: none !important; }
 
+/* Entwurfsteile: nur sichtbar, wenn die Textnummern eingeschaltet sind (?nummern) */
+html:not(.nummern) .nur-entwurf { display: none !important; }
+
 /* ---------- Demo-Hinweis (nur Netlify-Demo) ---------- */
 .demo-hinweis { background: var(--schwarz); color: var(--papier); font-size: .85rem; text-align: center; padding: 6px 16px; }
