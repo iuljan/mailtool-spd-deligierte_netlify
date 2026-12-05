@@ -65,6 +65,22 @@
       ? 'Deine Postleitzahl gehört zu mehreren Gliederungen. Wähle aus, wem du schreiben willst.'
       : 'Diese Delegierten vertreten deine Region:';
 
+    // Höchstens MAX_VORAUSWAHL zufällig gewählte Personen vorankreuzen: Mails an wenige
+    // Empfänger*innen wirken persönlicher, landen seltener im Spam und verteilen sich
+    // gleichmäßiger auf alle Delegierten. Weitere können selbst angekreuzt werden.
+    const MAX_VORAUSWAHL = Infinity; // alle vorankreuzen; für eine zufällige Auswahl z. B. 5 eintragen
+    const vorauswahl = new Set();
+    if (daten.gliederungen.length === 1) {
+      const g0 = daten.gliederungen[0];
+      const alle = g0.delegierte.length ? g0.delegierte.map((p) => p.email + '|' + p.name) : ['ersatz'];
+      for (let i = alle.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [alle[i], alle[j]] = [alle[j], alle[i]]; }
+      alle.slice(0, MAX_VORAUSWAHL).forEach((k) => vorauswahl.add(k));
+      if (g0.delegierte.length > MAX_VORAUSWAHL) {
+        meldung.textContent = 'Diese ' + g0.delegierte.length + ' Delegierten vertreten deine Region. ' +
+          MAX_VORAUSWAHL + ' davon haben wir zufällig ausgewählt. Du kannst weitere ankreuzen oder die Auswahl ändern.';
+      }
+    }
+
     for (const g of daten.gliederungen) {
       const block = document.createElement('div');
       block.className = 'gliederung';
@@ -81,7 +97,8 @@
         label.className = 'option';
         const cb = document.createElement('input');
         cb.type = 'checkbox';
-        cb.checked = daten.gliederungen.length === 1; // bei mehreren Gliederungen selbst wählen
+        // bei mehreren Gliederungen selbst wählen
+        cb.checked = vorauswahl.has(g.delegierte.length ? p.email + '|' + p.name : 'ersatz');
         cb.dataset.email = p.email;
         cb.dataset.name = p.name;
         cb.addEventListener('change', aktualisiereEmpfaenger);
@@ -170,9 +187,11 @@
 
   // ---------- Schritt 4: Senden ----------
   function mailtoLink() {
-    const an = zustand.empfaenger.map((e) => e.email).join(',');
-    return 'mailto:' + an +
-      '?subject=' + encodeURIComponent($('betreff').value) +
+    // Alle Empfänger*innen ins BCC, das An-Feld bleibt leer: Die Delegierten sehen nicht,
+    // wer die Mail noch bekommen hat. Sammeladressen nur einmal.
+    const bcc = [...new Set(zustand.empfaenger.map((e) => e.email))].join(',');
+    return 'mailto:?bcc=' + bcc +
+      '&subject=' + encodeURIComponent($('betreff').value) +
       '&body=' + encodeURIComponent($('text').value);
   }
 
