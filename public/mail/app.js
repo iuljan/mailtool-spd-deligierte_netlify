@@ -183,7 +183,10 @@
 
   $('text').addEventListener('input', () => { zustand.textBearbeitet = true; aktualisiereSenden(); });
   $('betreff').addEventListener('input', aktualisiereSenden);
-  $('neu-mischen').addEventListener('click', () => { neueAuswahl(); erzeugeMail(); hinweis(''); });
+  $('neu-mischen').addEventListener('click', () => {
+    if (zustand.textBearbeitet && !confirm('Du hast den Text von Hand geändert. Diese Änderungen gehen verloren. Trotzdem neu formulieren?')) return;
+    neueAuswahl(); erzeugeMail(); hinweis('');
+  });
 
   // ---------- Schritt 4: Senden ----------
   function mailtoLink() {
