@@ -155,5 +155,20 @@ html.nummern [data-nr]::before {
 /* Entwurfsteile: nur sichtbar, wenn die Textnummern eingeschaltet sind (?nummern) */
 html:not(.nummern) .nur-entwurf { display: none !important; }
 
+/* ---------- Zählerseite (/zaehler/, versteckt) ---------- */
+.zaehler-seite { padding: 40px 16px 60px; }
+.zaehler-kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 20px 0 30px; }
+.zaehler-kachel { border: var(--kontur); box-shadow: var(--schatten); background: #fff; padding: 16px; }
+.zaehler-kachel strong { display: block; font-family: var(--titel); font-weight: 400; font-size: 2.4rem; line-height: 1.1; }
+.zaehler-tabelle { border-collapse: collapse; width: 100%; max-width: 480px; background: #fff; }
+.zaehler-tabelle th, .zaehler-tabelle td { border: 2px solid var(--schwarz); padding: 6px 10px; text-align: right; }
+.zaehler-tabelle th:first-child, .zaehler-tabelle td:first-child { text-align: left; }
+
+/* ---------- Danke-Box: Teilen und Kalender ---------- */
+.danke p { margin: 0 0 10px; }
+.danke .knoepfe { margin: 6px 0 14px; }
+.danke .knopf, .danke button { font-size: .95rem; padding: 8px 14px; }
+.danke .knoepfe:last-child { margin-bottom: 0; }
+
 /* ---------- Demo-Hinweis (nur Netlify-Demo) ---------- */
 .demo-hinweis { background: var(--schwarz); color: var(--papier); font-size: .85rem; text-align: center; padding: 6px 16px; }

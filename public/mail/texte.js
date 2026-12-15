@@ -100,5 +100,53 @@ window.MAILTEXTE = {
         'Eine Demokratie darf nicht an der Eigentumsfrage enden. Artikel 15 steht im Grundgesetz, und ein einfaches Gesetz darf ihn nicht aushebeln.',
       ],
     },
+    {
+      id: 'wohnungssuche',
+      label: 'Ich finde keine bezahlbare Wohnung',
+      varianten: [
+        'Ich suche seit Monaten eine Wohnung und finde nichts, was ich mir leisten kann. Der Markt allein löst dieses Problem nicht, das sehe ich jeden Tag.',
+        'Bei jeder Besichtigung stehe ich mit Dutzenden anderen in der Schlange, und die Mieten liegen weit über dem, was ich zahlen kann. So kann es nicht weitergehen.',
+      ],
+    },
+    {
+      id: 'verdraengung',
+      label: 'Ich habe Angst, verdrängt zu werden',
+      varianten: [
+        'Ich habe Angst, mein Zuhause zu verlieren. Nach Modernisierungen und Mieterhöhungen können sich viele in meiner Nachbarschaft ihr Viertel nicht mehr leisten.',
+        'In meiner Nachbarschaft müssen immer mehr Menschen wegziehen, weil sie die Miete nicht mehr zahlen können. Ich frage mich, wann ich an der Reihe bin.',
+      ],
+    },
+    {
+      id: 'gesundheit',
+      label: 'Ich arbeite in Pflege oder Krankenhaus',
+      varianten: [
+        'Ich arbeite im Gesundheitswesen und sehe jeden Tag, was passiert, wenn Krankenhäuser und Pflege Rendite bringen müssen: Personal fehlt, und Patient*innen bezahlen den Preis.',
+        'Als Beschäftigte*r in der Pflege erlebe ich, wie Profitdruck gute Versorgung verhindert. Artikel 15 hält den Weg offen, das zu ändern.',
+      ],
+    },
+    {
+      id: 'waehlerin',
+      label: 'Ich habe die SPD gewählt',
+      varianten: [
+        'Ich habe die SPD gewählt, weil sie für bezahlbares Wohnen und soziale Gerechtigkeit eintritt. Ein Gesetz, das Vergesellschaftung verbietet, wäre das Gegenteil davon.',
+        'Bei der letzten Wahl habe ich der SPD meine Stimme gegeben. Ich erwarte, dass sie sich jetzt an die Seite der Mieter*innen stellt und nicht an die Seite der Konzerne.',
+      ],
+    },
+    {
+      id: 'region',
+      label: 'Ich wohne hier in der Region',
+      varianten: [
+        'Ich wohne in dieser Region und wende mich deshalb ganz bewusst an die Delegierten, die uns hier auf dem Parteitag vertreten.',
+        'Ich lebe hier vor Ort. Deshalb ist es mir wichtig, dass die Delegierten aus meiner Region wissen, was die Menschen hier bewegt.',
+      ],
+    },
+    {
+      id: 'tradition',
+      label: 'Artikel 15 ist sozialdemokratisches Erbe',
+      varianten: [
+        'Artikel 15 steht seit 1949 im Grundgesetz, die Sozialdemokratie hat ihn im Parlamentarischen Rat mit erkämpft. Es wäre bitter, wenn ausgerechnet die SPD ihn heute begräbt.',
+        'Schon das Godesberger Programm nannte Gemeineigentum eine legitime Form öffentlicher Kontrolle. Dieses Erbe sollte die SPD verteidigen, nicht per Gesetz abschaffen.',
+      ],
+    },
   ],
 };

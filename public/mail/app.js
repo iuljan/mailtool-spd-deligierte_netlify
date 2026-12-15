@@ -215,10 +215,35 @@
     try { await navigator.clipboard.writeText(text); hinweis(was + ' kopiert.'); }
     catch { hinweis('Kopieren hat nicht geklappt. Bitte markiere den Text von Hand.'); }
   }
-  $('kopieren-adressen').addEventListener('click', () => kopiere(zustand.empfaenger.map((e) => e.email).join(', '), 'Adressen'));
+  $('kopieren-adressen').addEventListener('click', () => {
+    kopiere(zustand.empfaenger.map((e) => e.email).join(', '), 'Adressen');
+    zaehle();
+  });
   $('kopieren-text').addEventListener('click', () => kopiere($('betreff').value + '\n\n' + $('text').value, 'Text'));
 
-  $('mailto').addEventListener('click', () => { $('danke').hidden = false; });
+  $('mailto').addEventListener('click', () => { $('danke').hidden = false; zaehle(); });
+
+  // Anonymer Zähler: nur "geklickt" und Zahl der Adressen, keine Namen, kein Text.
+  // Dieselbe Auswahl wird pro Seitenaufruf nur einmal gezählt.
+  const gezaehlt = new Set();
+  function zaehle() {
+    const adressen = [...new Set(zustand.empfaenger.map((e) => e.email))];
+    const schluessel = adressen.sort().join(',');
+    if (!adressen.length || gezaehlt.has(schluessel)) return;
+    gezaehlt.add(schluessel);
+    try { navigator.sendBeacon('/api/gesendet', JSON.stringify({ adressen: adressen.length })); } catch { /* egal */ }
+  }
+
+  // ---------- Teilen ----------
+  const TEILEN_URL = location.origin + '/mail/';
+  const TEILEN_TEXT = 'Ich habe gerade den SPD-Delegierten geschrieben: Hände weg von Artikel 15! Mach mit, das dauert zwei Minuten:';
+  $('teilen-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(TEILEN_TEXT + ' ' + TEILEN_URL);
+  $('teilen-telegram').href = 'https://t.me/share/url?url=' + encodeURIComponent(TEILEN_URL) + '&text=' + encodeURIComponent(TEILEN_TEXT);
+  if (navigator.share) {
+    $('teilen').hidden = false; // auf dem Handy: Signal, Instagram usw. über das Teilen-Menü
+    $('teilen').addEventListener('click', () => navigator.share({ text: TEILEN_TEXT, url: TEILEN_URL }).catch(() => {}));
+  }
+  $('teilen-kopieren').addEventListener('click', () => kopiere(TEILEN_TEXT + ' ' + TEILEN_URL, 'Link'));
 
   function hinweis(t) { $('senden-meldung').textContent = t; }
 })();

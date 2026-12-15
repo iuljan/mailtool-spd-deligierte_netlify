@@ -67,15 +67,27 @@
 
     <section id="schritt-senden" class="schritt" hidden>
       <h2><span class="nr">4</span> <span data-nr="M15">Abschicken</span></h2>
-      <p class="hinweis" data-nr="M16">Die Mail öffnet sich in deinem eigenen Mailprogramm. Die Delegierten stehen im BCC, sehen also nicht, wer die Mail noch bekommen hat. Wir speichern nichts.</p>
+      <p class="hinweis" data-nr="M16">Die Mail öffnet sich in deinem eigenen Mailprogramm. Die Delegierten stehen im BCC, sehen also nicht, wer die Mail noch bekommen hat. Wir speichern weder deinen Text noch die Empfänger*innen.</p>
       <div class="knoepfe">
         <a id="mailto" class="knopf" data-nr="M17" href="#">Im Mailprogramm öffnen</a>
         <button type="button" id="kopieren-adressen" class="zweitrangig" data-nr="M18">Adressen kopieren (fürs BCC-Feld)</button>
         <button type="button" id="kopieren-text" class="zweitrangig" data-nr="M19">Text kopieren</button>
       </div>
       <p id="senden-meldung" class="meldung" role="status"></p>
-      <div id="danke" class="danke" hidden data-nr="M20">
-        <strong>Danke!</strong> Noch mehr Wirkung hat es, wenn du am 16. Januar mit uns nach Bremen kommst. <a href="/#bremen">Alles zur Kundgebung</a>
+      <div id="danke" class="danke" hidden>
+        <p data-nr="M20"><strong>Danke!</strong> Je mehr Menschen schreiben, desto schwerer können die Delegierten das Thema übergehen.</p>
+        <p data-nr="M22"><strong>Frag Freund*innen, ob sie auch schreiben:</strong></p>
+        <div class="knoepfe">
+          <button type="button" id="teilen" hidden data-nr="M24">Teilen …</button>
+          <a id="teilen-whatsapp" class="knopf zweitrangig" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a id="teilen-telegram" class="knopf zweitrangig" href="#" target="_blank" rel="noopener">Telegram</a>
+          <button type="button" id="teilen-kopieren" class="zweitrangig" data-nr="M25">Link kopieren</button>
+        </div>
+        <p data-nr="M23"><strong>Kommst du am 16. Januar nach Bremen?</strong> Kundgebung zum Auftakt des SPD-Bundesparteitags, 8:30 Uhr an der Messe Bremen.</p>
+        <div class="knoepfe">
+          <a class="knopf" href="/kundgebung.ics" download data-nr="M26">In den Kalender eintragen</a>
+          <a class="knopf zweitrangig" href="/#bremen" data-nr="M27">Alles zur Kundgebung</a>
+        </div>
       </div>
     </section>
 

@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Vergesellschaftung verteidigen//Kundgebung//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:kundgebung-2027-01-16@vergesellschaftung-verteidigen.de
+DTSTAMP:20261216T000000Z
+DTSTART:20270116T073000Z
+DTEND:20270116T100000Z
+SUMMARY:Kundgebung: Vergesellschaftung verteidigen!
+LOCATION:Messe Bremen\, Bremen
+DESCRIPTION:Kundgebung zum Auftakt des SPD-Bundesparteitags. Hände weg vom Grundgesetz!\nAlle Infos: https://vergesellschaftung-verteidigen.de/#bremen
+URL:https://vergesellschaftung-verteidigen.de/#bremen
+END:VEVENT
+END:VCALENDAR
