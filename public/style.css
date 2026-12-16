@@ -97,12 +97,8 @@ button.zweitrangig, .knopf.zweitrangig { background: var(--papier); color: var(-
 .aufruf p { max-width: 40em; }
 .abschnitt .aufkleber { font-size: clamp(1rem, 2.6vw, 1.4rem); margin: 0 0 22px; }
 .eckdaten { background: var(--schwarz); color: var(--papier); display: inline-block; padding: 12px 16px; text-decoration: none; margin: 0 0 1em; box-shadow: 6px 6px 0 var(--lila); transition: transform .08s, box-shadow .08s; }
-.eckdaten:hover, .kundgebung-karte:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--lila); }
+.eckdaten:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--lila); }
 .kk-kalender { display: block; margin-top: 8px; font-weight: 700; color: var(--gruen); text-decoration: underline; text-underline-offset: 3px; }
-/* Kundgebung im Kopfbereich */
-.kundgebung-karte { display: block; width: fit-content; max-width: 100%; margin-top: 26px; background: var(--schwarz); color: var(--papier); text-decoration: none; padding: 16px 20px; border: var(--kontur); box-shadow: 6px 6px 0 var(--lila); transition: transform .08s, box-shadow .08s; }
-.kk-titel { display: block; font-family: var(--titel); text-transform: uppercase; font-size: clamp(1.2rem, 3vw, 1.7rem); line-height: 1.1; color: var(--gruen); }
-.kk-daten { display: block; font-weight: 700; font-size: clamp(1rem, 2.2vw, 1.2rem); margin-top: 6px; }
 .danke { background: var(--gruen); border: var(--kontur); padding: 14px 16px; margin-top: 16px; }
 .danke[hidden] { display: none; }
 .aufruf .aufkleber { font-size: clamp(1rem, 2.6vw, 1.4rem); margin: 0 0 22px; }
