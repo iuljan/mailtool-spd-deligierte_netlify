@@ -172,5 +172,14 @@ html:not(.nummern) .nur-entwurf { display: none !important; }
 .danke .knopf, .danke button { font-size: .95rem; padding: 8px 14px; }
 .danke .knoepfe:last-child { margin-bottom: 0; }
 
+/* ---------- Sharepic zum Teilen (Abschnitt Bremen) ---------- */
+.teilen-box { margin-top: 32px; border: var(--kontur); background: #fff; padding: 18px; box-shadow: var(--schatten); }
+.teilen-box h3 { margin: 0 0 6px; font-size: 1.2rem; }
+.teilen-box > p { margin: 0 0 16px; }
+.teilen-inhalt { display: grid; grid-template-columns: minmax(0, 280px) 1fr; gap: 20px; align-items: start; }
+.teilen-inhalt img { width: 100%; height: auto; border: var(--kontur); display: block; }
+.teilen-text textarea { width: 100%; box-sizing: border-box; font: .92rem/1.45 var(--text); border: var(--kontur); padding: 10px; background: var(--papier); resize: vertical; margin-bottom: 10px; }
+@media (max-width: 700px) { .teilen-inhalt { grid-template-columns: 1fr; } .teilen-inhalt img { max-width: 320px; } }
+
 /* ---------- Demo-Hinweis (nur Netlify-Demo) ---------- */
 .demo-hinweis { background: var(--schwarz); color: var(--papier); font-size: .85rem; text-align: center; padding: 6px 16px; }
